@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #ffdde1);
+  background-size: 800% 800%;
+  animation: fondoAnimado 12s ease infinite;
+  transition: background 1s;
+}
+
+body.noche {
+  background: linear-gradient(270deg, #1a0033, #330066, #000022);
+}
+
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  margin-top: 40px;
+  color: white;
+}
+
+.carta {
+  width: 80%;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+  font-size: 18px;
+  min-height: 120px;
+  border: 6px solid pink;
+  box-shadow: 0 0 25px rgba(255,105,180,0.7);
+}
+
+#trollBtn {
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: crimson;
+  color: white;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  z-index: 999;
+}
+
+#mensajeOculto {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: pink;
+  padding: 15px 20px;
+  border-radius: 15px;
+  font-size: 18px;
+  box-shadow: 0 0 15px rgba(255,0,100,0.6);
+  z-index: 999;
+}
+
+.flotar {
+  position: fixed;
+  bottom: -120px;
+  animation: subir 8s linear infinite;
+}
+
+.corazon { font-size: 30px; }
+
+.foto {
+  width: 80px;
+  height: 80px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.brillo {
+  position: fixed;
+  bottom: -20px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: subir 6s linear infinite;
+}
+
+button {
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.musica-btn { position: fixed; top: 10px; right: 10px; }
+.noche-btn { position: fixed; top: 10px; left: 10px; }
+
+@keyframes subir {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="musica-btn"
+onclick="document.getElementById('musica').play()">
+▶ Música
+</button>
+
+<button class="noche-btn"
+onclick="document.body.classList.toggle('noche')">
+🌙 Modo noche
+</button>
+
+<h1>💗 Kerla & Fausto 💗</h1>
+
+<div class="carta" id="texto"></div>
+
+<button id="trollBtn">⚠ NO TOCAR — PELIGRO ⚠</button>
+
+<div id="sorpresa" class="popup">
+Eres muy atrevida mi enana eh, pero ya que estas aqui me gustaria que me dijiera donde te gustaria que fuera el primer lugar donde salieramos, O que te gustaria havcer en nuestro segundo san valentin, una pijamada talves
+<br><br>
+<button onclick="cerrarPopup()">Cerrar</button>
+</div>
+
+<div id="mensajeOculto">
+Tu sera la madre de mis hijo mi princesa
+</div>
+
+<script>
+const mensaje = "Feliz San Valentín mi princesa, tal vez no estemos cerca para celebrarlo como se debe, pero juro que este momento lo recuperaremos. Gracias por llegar a mi vida, te has convertido como en mi oxígeno; te necesito para estar bien, tengo que verte para estar bien. Eres la que amo y la última que voy a amar, porque nuestro amor será hasta que la muerte nos separe. Te amo mucho 💗💗💗";
+
+let i = 0;
+function escribirTexto() {
+  if (i < mensaje.length) {
+    document.getElementById("texto").innerHTML += mensaje.charAt(i);
+    i++;
+    setTimeout(escribirTexto, 40);
+  }
+}
+escribirTexto();
+
+document.getElementById("trollBtn").onclick = function() {
+  document.getElementById("sorpresa").style.display = "block";
+};
+
+function cerrarPopup() {
+  document.getElementById("sorpresa").style.display = "none";
+}
+
+/* mensaje oculto — 3 minutos */
+setTimeout(() => {
+  document.getElementById("mensajeOculto").style.display = "block";
+}, 180000);
+
+const fotos = [
+  "foto1.jpg","foto2.jpg","foto3.jpg",
+  "foto4.jpg","foto5.jpg","foto6.jpg","foto7.jpg"
+];
+
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.className = "flotar corazon";
+  c.innerHTML = "💗";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 8000);
+}
+
+function crearFoto() {
+  const f = document.createElement("img");
+  f.src = fotos[Math.floor(Math.random() * fotos.length)];
+  f.className = "flotar foto";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.animationDuration = (6 + Math.random() * 5) + "s";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 9000);
+}
+
+function crearBrillo() {
+  const b = document.createElement("div");
+  b.className = "brillo";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 6000);
+}
+
+setInterval(crearCorazon, 400);
+setInterval(crearFoto, 1200);
+setInterval(crearBrillo, 200);
+</script>
+
+</body>
+</html>
